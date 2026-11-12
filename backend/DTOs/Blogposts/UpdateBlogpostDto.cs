@@ -1,6 +1,6 @@
-﻿namespace MariamPortfolio.DTOs.Blogposts
+﻿namespace MariamPortfolio.backend.DTOs.Blogposts
 {
-    public class CreateBlogpostDto
+    public class UpdateBlogpostDto
     {
         public string Title { get; set; } = string.Empty;
         public string Content { get; set; } = string.Empty;

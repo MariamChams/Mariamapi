@@ -1,8 +1,8 @@
-﻿using MariamPortfolio.DTOs.Projects;
-using MariamPortfolio.Services;
+﻿using MariamPortfolio.backend.DTOs.Projects;
+using MariamPortfolio.backend.Services;
 using Microsoft.AspNetCore.Mvc;
 
-namespace MariamPortfolio.Controllers
+namespace MariamPortfolio.backend.Controllers
 {
     // is API controller
     [ApiController]

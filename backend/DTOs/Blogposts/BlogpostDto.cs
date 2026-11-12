@@ -1,14 +1,11 @@
-﻿namespace MariamPortfolio.Models
+﻿namespace MariamPortfolio.backend.DTOs.Blogposts
 {
-    // model / object van een blog post
-    public class Blogpost
+    public class BlogpostDto
     {
         public int Id { get; set; }
-
         public string Title { get; set; } = string.Empty;
-
         public string Content { get; set; } = string.Empty;
-
         public DateTime PublicationDate { get; set; }
     }
 }
+

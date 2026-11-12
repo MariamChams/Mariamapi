@@ -1,9 +1,9 @@
-﻿using MariamPortfolio.Data;
-using MariamPortfolio.DTOs.Blogposts;
-using MariamPortfolio.Models;
+﻿using MariamPortfolio.backend.Data;
+using MariamPortfolio.backend.DTOs.Blogposts;
+using MariamPortfolio.backend.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace MariamPortfolio.Services
+namespace MariamPortfolio.backend.Services
 {
     public class BlogpostService
     {
