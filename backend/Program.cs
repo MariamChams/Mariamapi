@@ -1,4 +1,3 @@
-
 using MariamPortfolio.backend.Data;
 using MariamPortfolio.backend.Services;
 using MariamPortfolio.backend.Models;
@@ -9,17 +8,21 @@ namespace MariamPortfolio
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
+            // Laad appsettings.json vanuit de backend map zodat db verbinding gevonden kan worden
             builder.Configuration.AddJsonFile(
                 "backend/appsettings.json",
                 optional: false,
                 reloadOnChange: true);
 
+
             // Controllers gebruiken
             builder.Services.AddControllers();
+
+
 
             // Swagger toevoegen
             builder.Services.AddEndpointsApiExplorer();
@@ -34,12 +37,55 @@ namespace MariamPortfolio
                 options.UseSqlServer(
                     builder.Configuration.GetConnectionString("PortfolioDatabase")));
 
-            builder.Services.AddIdentityApiEndpoints<User>()
-                .AddRoles<IdentityRole>()
-                .AddEntityFrameworkStores<PortfolioDbContext>();
+            
 
-            builder.Services.AddAuthentication();
-            builder.Services.AddAuthorization();
+
+
+
+            // Identity toevoegen voor gebruikersaccounts en rollen
+            // Gebruikers en rollen opgeslagen via PortfolioDbContext
+            builder.Services.AddIdentity<User, IdentityRole>()
+                .AddEntityFrameworkStores<PortfolioDbContext>()
+                .AddDefaultTokenProviders();
+
+
+
+            // Instellingen voor de authenticatiecookie
+            // Cookie na inloggen
+            builder.Services.ConfigureApplicationCookie(options =>
+            {
+                // JS kan cookie niet uitlezen
+                options.Cookie.HttpOnly = true;
+                // Cookie wordt alleen via HTTPS verstuurd
+                options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+
+
+                // Zonder geldige login 401 terug
+                options.Events.OnRedirectToLogin = context =>
+                {
+                    context.Response.StatusCode = 401;
+                    return Task.CompletedTask;
+                };
+
+
+                // Ingelogde maar niet rol heeft 403
+                options.Events.OnRedirectToAccessDenied = context =>
+                {
+                    context.Response.StatusCode = 403;
+                    return Task.CompletedTask;
+                };
+            });
+
+
+
+
+            // Editor en Admin kunnen projecten en blogposts aanpassen
+            builder.Services.AddAuthorizationBuilder()
+                .AddPolicy("CanEditContent", policy =>
+                    policy.RequireRole("Editor", "Admin"));
+
+
+
 
 
 
@@ -50,15 +96,23 @@ namespace MariamPortfolio
             app.UseSwagger();
             app.UseSwaggerUI();
 
-
-
             app.UseHttpsRedirection();
 
+
+
+            // Controleert of gebruiker is ingelogd
             app.UseAuthentication();
+
+            // Controleert of gebruiker toestemming heeft
             app.UseAuthorization();
+
 
             // Controllers koppelen
             app.MapControllers();
+
+            // Maak Identity rollen aan die missen
+            // await wacht totdat het klaar is
+            await DbSeeder.SeedAsync(app.Services);
 
             app.Run();
         }

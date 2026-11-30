@@ -23,7 +23,6 @@
 
   <ItemGroup>
     <Folder Include="frontend\" />
-    <Folder Include="test\" />
   </ItemGroup>
 
 </Project>

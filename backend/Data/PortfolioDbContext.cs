@@ -1,5 +1,4 @@
-﻿
-using MariamPortfolio.backend.Models;
+﻿using MariamPortfolio.backend.Models;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,7 +15,7 @@ namespace MariamPortfolio.backend.Data
         {
         }
 
-        // koppelt het Project-model aan de database.
+        // koppelt het Project model aan de database
         public DbSet<Project> Projects { get; set; }
         public DbSet<Blogpost> Blogposts { get; set; }
 

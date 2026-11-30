@@ -1,6 +1,7 @@
 ﻿using MariamPortfolio.backend.DTOs.Blogposts;
 using MariamPortfolio.backend.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace MariamPortfolio.backend.Controllers
 {
@@ -33,6 +34,7 @@ namespace MariamPortfolio.backend.Controllers
         // GET /api/blogposts
         // haalt alle blogposts op
         [HttpGet]
+        [AllowAnonymous]
         public async Task<ActionResult<List<BlogpostDto>>> GetAll()
         {
             // service vragen om blogposts
@@ -52,6 +54,7 @@ namespace MariamPortfolio.backend.Controllers
         // GET /api/blogposts/1
         // haalt een blogpost op via id
         [HttpGet("{id:int}")]
+        [AllowAnonymous]
         public async Task<ActionResult<BlogpostDto>> GetById(int id)
         {
             // service vragen om blogpost met dit id
@@ -75,6 +78,7 @@ namespace MariamPortfolio.backend.Controllers
         // POST /api/blogposts
         // maakt een nieuwe blogpost aan
         [HttpPost]
+        [Authorize(Policy = "CanEditContent")]
         public async Task<ActionResult<BlogpostDto>> Create(
             CreateBlogpostDto dto)
         {
@@ -98,6 +102,7 @@ namespace MariamPortfolio.backend.Controllers
         // PUT /api/blogposts/1
         // wijzigt bestaande blogpost via id
         [HttpPut("{id:int}")]
+        [Authorize(Policy = "CanEditContent")]
         public async Task<ActionResult<BlogpostDto>> Update(
             int id,
             UpdateBlogpostDto dto)
@@ -123,6 +128,7 @@ namespace MariamPortfolio.backend.Controllers
         // DELETE /api/blogposts/1
         // verwijdert blogpost via id
         [HttpDelete("{id:int}")]
+        [Authorize(Policy = "CanEditContent")]
         public async Task<IActionResult> Delete(int id)
         {
             // service vragen om blogpost te verwijderen

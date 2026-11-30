@@ -4,7 +4,10 @@
       "commandName": "Project",
       "launchBrowser": true,
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development"
+          "ASPNETCORE_ENVIRONMENT": "Development",
+          "LOCAL_EDITOR_EMAIL": "editor@edit.nl",
+          "LOCAL_ADMIN_EMAIL": "admin@admin.nl"
+        }
       },
       "applicationUrl": "https://localhost:59943;http://localhost:59944"
     }

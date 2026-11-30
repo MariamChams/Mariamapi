@@ -1,6 +1,8 @@
 ﻿using MariamPortfolio.backend.DTOs.Projects;
 using MariamPortfolio.backend.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+
 
 namespace MariamPortfolio.backend.Controllers
 {
@@ -30,6 +32,7 @@ namespace MariamPortfolio.backend.Controllers
         // GET /api/projects
         // Haalt alle projecten op
         [HttpGet]
+        [AllowAnonymous]
         public async Task<ActionResult<List<ProjectDto>>> GetAll()
         {
             // service vragen om projecten
@@ -48,6 +51,7 @@ namespace MariamPortfolio.backend.Controllers
         // GET /api/projects/1
         // haalt een project op via id
         [HttpGet("{id:int}")]
+        [AllowAnonymous]
         public async Task<ActionResult<ProjectDto>> GetById(int id)
         {
             // service vragen om project met dit id
@@ -70,6 +74,7 @@ namespace MariamPortfolio.backend.Controllers
         // POST /api/projects
         // maakt een nieuw project aan
         [HttpPost]
+        [Authorize(Policy = "CanEditContent")]
         public async Task<ActionResult<ProjectDto>> Create(CreateProjectDto dto)
         {
             // service vragen om nieuw project aan te maken
@@ -91,6 +96,7 @@ namespace MariamPortfolio.backend.Controllers
         // PUT /api/projects/1
         // wijzigt bestaand project via id
         [HttpPut("{id:int}")]
+        [Authorize(Policy = "CanEditContent")]
         public async Task<ActionResult<ProjectDto>> Update(
             int id,
             UpdateProjectDto dto)
@@ -115,6 +121,7 @@ namespace MariamPortfolio.backend.Controllers
         // DELETE /api/projects/1
         // verwijdert project via id
         [HttpDelete("{id:int}")]
+        [Authorize(Policy = "CanEditContent")]
         public async Task<IActionResult> Delete(int id)
         {
             // service vragen om project te verwijderen
