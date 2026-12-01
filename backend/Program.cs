@@ -37,16 +37,17 @@ namespace MariamPortfolio
                 options.UseSqlServer(
                     builder.Configuration.GetConnectionString("PortfolioDatabase")));
 
-            
 
 
 
 
-            // Identity toevoegen voor gebruikersaccounts en rollen
-            // Gebruikers en rollen opgeslagen via PortfolioDbContext
-            builder.Services.AddIdentity<User, IdentityRole>()
-                .AddEntityFrameworkStores<PortfolioDbContext>()
-                .AddDefaultTokenProviders();
+
+            // Identity voor gebruikers login en rollen
+            // Identity gebruikt User model 
+            // slaat gebruikers en rollen via EF Core DB
+            builder.Services.AddIdentityApiEndpoints<User>()
+            .AddRoles<IdentityRole>()
+            .AddEntityFrameworkStores<PortfolioDbContext>();
 
 
 
@@ -79,7 +80,10 @@ namespace MariamPortfolio
 
 
 
-            // Editor en Admin kunnen projecten en blogposts aanpassen
+
+
+
+            // Policy Editor en Admin kunnen projecten en blogposts aanpassen
             builder.Services.AddAuthorizationBuilder()
                 .AddPolicy("CanEditContent", policy =>
                     policy.RequireRole("Editor", "Admin"));
@@ -110,6 +114,11 @@ namespace MariamPortfolio
             // Controllers koppelen
             app.MapControllers();
 
+
+
+            app.MapIdentityApi<User>();
+           
+
             // Maak Identity rollen aan die missen
             // await wacht totdat het klaar is
             await DbSeeder.SeedAsync(app.Services);
@@ -118,3 +127,4 @@ namespace MariamPortfolio
         }
     }
 }
+
