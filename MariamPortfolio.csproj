@@ -4,7 +4,15 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <DefaultItemExcludes>$(DefaultItemExcludes);MariamPortfolio.Tests/**</DefaultItemExcludes>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="MariamPortfolio.Tests/**" />
+    <Content Remove="MariamPortfolio.Tests/**" />
+    <EmbeddedResource Remove="MariamPortfolio.Tests/**" />
+    <None Remove="MariamPortfolio.Tests/**" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="MailKit" Version="5.1.0" />

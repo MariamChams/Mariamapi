@@ -18,6 +18,9 @@ namespace MariamPortfolio
                 optional: false,
                 reloadOnChange: true);
 
+            // Omgevingsvariabelen van Docker en Azure krijgen voorrang
+            builder.Configuration.AddEnvironmentVariables();
+
 
             // Controllers gebruiken
             builder.Services.AddControllers();
@@ -117,7 +120,7 @@ namespace MariamPortfolio
 
 
             app.MapIdentityApi<User>();
-           
+
 
             // Maak Identity rollen aan die missen
             // await wacht totdat het klaar is
@@ -127,4 +130,3 @@ namespace MariamPortfolio
         }
     }
 }
-

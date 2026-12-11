@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MariamPortfolio.csproj" />
+  <Project Path="MariamPortfolio.Tests/MariamPortfolio.Tests.csproj" />
+</Solution>
