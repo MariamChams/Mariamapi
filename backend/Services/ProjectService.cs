@@ -19,11 +19,6 @@ namespace MariamPortfolio.backend.Services
         }
 
 
-
-
-
-
-
         // haal alleprojecten op uit db
         public async Task<List<ProjectDto>> GetAllAsync()
         {
@@ -40,19 +35,13 @@ namespace MariamPortfolio.backend.Services
                     Description = project.Description,
                     Category = project.Category,
                     GitHubUrl = project.GitHubUrl,
+                    ImageUrl = project.ImageUrl,
                     Date = project.Date
                 })
 
                 // Voer query en maakt een lijst van
                 .ToListAsync();
         }
-
-
-
-
-
-
-
 
 
         // haal een project op via id
@@ -71,6 +60,7 @@ namespace MariamPortfolio.backend.Services
                     Description = project.Description,
                     Category = project.Category,
                     GitHubUrl = project.GitHubUrl,
+                    ImageUrl = project.ImageUrl,
                     Date = project.Date
                 })
 
@@ -78,11 +68,6 @@ namespace MariamPortfolio.backend.Services
                 // als er niks bestaat met dit id komt null terug
                 .FirstOrDefaultAsync();
         }
-
-
-
-
-
 
 
         // maakt een nieuw project aan
@@ -95,6 +80,7 @@ namespace MariamPortfolio.backend.Services
                 Description = dto.Description,
                 Category = dto.Category,
                 GitHubUrl = dto.GitHubUrl,
+                ImageUrl = dto.ImageUrl,
                 Date = dto.Date
             };
 
@@ -112,15 +98,10 @@ namespace MariamPortfolio.backend.Services
                 Description = project.Description,
                 Category = project.Category,
                 GitHubUrl = project.GitHubUrl,
+                ImageUrl = project.ImageUrl,
                 Date = project.Date
             };
         }
-
-
-
-
-
-
 
 
         // wijzigt bestaand project via id
@@ -141,6 +122,7 @@ namespace MariamPortfolio.backend.Services
             project.Description = dto.Description;
             project.Category = dto.Category;
             project.GitHubUrl = dto.GitHubUrl;
+            project.ImageUrl = dto.ImageUrl;
             project.Date = dto.Date;
 
             // wijzigingen opslaan in SQL Server
@@ -154,16 +136,10 @@ namespace MariamPortfolio.backend.Services
                 Description = project.Description,
                 Category = project.Category,
                 GitHubUrl = project.GitHubUrl,
+                ImageUrl = project.ImageUrl,
                 Date = project.Date
             };
         }
-
-
-
-
-
-
-
 
 
         // verwijdert een project via id

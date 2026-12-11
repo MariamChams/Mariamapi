@@ -14,6 +14,8 @@
 
         public string GitHubUrl { get; set; } = string.Empty;
 
+        public string? ImageUrl { get; set; }
+
         public DateTime Date { get; set; }
     }
 }

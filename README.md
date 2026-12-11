@@ -184,3 +184,39 @@ Dus authorisatie en authenticatie heb ik via swagger steeds tussen door zelf get
 Identity slaat ww als hashes in db. De API gebruikt HTTPS en authenticatiecookies.
 
 Belangrijk gegevens, zoals wachtwoorden en sleutels, worden niet in de repo opgeslagen.
+
+
+
+-----------------------------------------------------------
+
+
+11. Starten
+
+De hoofdmap van het project(lokaal):
+cd C:\Users\bertg\Downloads\portfolioDOC\3\MariamPortfolio\MariamPortfolio
+
+Start ASP.NET Core API:
+dotnet run
+
+De API draait lokaal op:
+https://localhost:62230
+
+Swagger is beschikbaar via:
+https://localhost:62230/swagger
+
+
+React:
+
+De locaal map
+cd C:\Users\bertg\Downloads\portfolioDOC\3\MariamPortfolio\MariamPortfolio\frontend
+
+Start React:
+npm run dev
+
+De frontend is vervolgens beschikbaar op:
+http://localhost:5173
+
+
+Backend testen runnen
+dotnet test
+of via test dan run all tests

@@ -1,0 +1,1550 @@
+﻿* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    color: #12131a;
+    background-color: #ffffff;
+}
+
+h1 {
+    margin-top: 0;
+    font-size: 32px;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 25px;
+}
+
+h3 {
+    margin-bottom: 8px;
+    color: #4f59c2;
+    font-size: 18px;
+}
+
+p {
+    line-height: 1.6;
+}
+
+a {
+    color: #12131a;
+}
+
+    a:focus-visible {
+        outline: 3px solid #ffbf47;
+        outline-offset: 3px;
+    }
+
+
+/* nav */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: rgba(170, 199, 235, 0.95);
+}
+
+nav {
+    width: 90%;
+    max-width: 1200px;
+    min-height: 68px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+}
+
+    .logo img {
+        width: 70px;
+        height: 50px;
+        border-radius: 40%;
+        object-fit: cover;
+    }
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+    .nav a {
+        padding: 10px 14px;
+        color: #000080;
+        border-radius: 6px;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.2;
+        text-decoration: none;
+    }
+
+        .nav a:hover {
+            color: #000080;
+            background-color: rgba(255, 255, 255, 0.55);
+        }
+
+    .nav .active {
+        color: #ffffff;
+        background-color: #4f59c2;
+        font-weight: bold;
+        text-decoration: none;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.6);
+    }
+
+
+
+    .nav button {
+        padding: 10px 14px;
+        color: #000080;
+        background: none;
+        border: none;
+        border-radius: 6px;
+        font-family: inherit;
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.2;
+        cursor: pointer;
+    }
+
+        .nav button:hover {
+            color: #000080;
+            background-color: rgba(255, 255, 255, 0.55);
+        }
+
+        .nav button:focus-visible {
+            outline: 3px solid #ffbf47;
+            outline-offset: 3px;
+        }
+
+/* progress bar */
+
+.progress {
+    width: 100%;
+    height: 8px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2000;
+    background-color: #5359d1;
+    /* 0 zorgt voor helemaal links en niet begin vanuit midden */
+    transform-origin: 0 50%;
+    /* gebruik animatie scaleProgress */
+    animation: scaleProgress auto linear;
+    /* koppeling animatie aan pagina scrolling die al bestaat */
+    animation-timeline: scroll(root);
+}
+
+@keyframes scaleProgress {
+    /* bovenaan van de pagina is 0 breed */
+    0% {
+        transform: scaleX(0);
+    }
+    /* onderaan is die volledig breed */
+    100% {
+        transform: scaleX(1);
+    }
+}
+
+
+/* hero */
+
+main {
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+    background-color: #ffffff;
+}
+
+.over-mij {
+    min-height: 650px;
+    padding: 80px 7%;
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: 80px;
+    background: linear-gradient( 135deg, #f5f5dc 0%, #dbe6f3 40%, #9dbde4 72%, #a7bdeb 100% );
+}
+
+.over-mij-tekst {
+    max-width: 620px;
+}
+
+    .over-mij-tekst h1 {
+        margin-bottom: 25px;
+        color: #4f59c2;
+        font-size: 55px;
+        line-height: 1.08;
+    }
+
+    .over-mij-tekst p {
+        margin-bottom: 24px;
+        color: #596174;
+        font-size: 20px;
+        line-height: 1.7;
+    }
+
+.profiel-foto {
+    width: 70%;
+    max-width: 30vw;
+    height: 30vh;
+    justify-self: center;
+    overflow: hidden;
+    background-color: #e9eef5;
+    border-radius: 12px;
+    box-shadow: 0 18px 45px rgba(17, 24, 63, 0.18);
+    animation: fotoBinnen 0.8s ease-out;
+}
+
+    .profiel-foto img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+    }
+
+@keyframes fotoBinnen {
+    from {
+        opacity: 0;
+        transform: translateX(80px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* buttons */
+
+.buttons {
+    margin-top: 25px;
+    display: flex;
+    gap: 34px;
+    flex-wrap: wrap;
+}
+
+.button {
+    display: inline-block;
+    padding: 17px 39px;
+    color: #12131a;
+    background-color: #f6f6f6;
+    border: 1px solid #9c9c9c;
+    border-radius: 13px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.6);
+}
+
+    .button:hover {
+        color: #4f59c2;
+        box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.6);
+    }
+
+.licht-blauw,
+.project-button,
+.blog-button {
+    color: #ffffff;
+    background-color: #4f59c2;
+    border-color: #4f59c2;
+    box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.6);
+}
+
+    .licht-blauw:hover,
+    .project-button:hover,
+    .blog-button:hover {
+        color: #ffffff;
+        background-color: #5359d1;
+    }
+
+
+/* marquee */
+
+.marquee {
+    padding: 10px;
+    color: #ffffff;
+    background-color: #11183f;
+    text-align: center;
+}
+
+
+/* sections home */
+
+.home-onderdeel {
+    padding: 85px 7%;
+    text-align: center;
+    background-color: #f5f7fb;
+}
+
+    .home-onderdeel h2 {
+        margin-bottom: 45px;
+        color: #4f59c2;
+        font-size: 48px;
+    }
+
+
+/* projecten home section */
+
+.projecten-home {
+    max-width: 70vw;
+    margin: 0 auto 35px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 55px;
+}
+
+.project-kaart {
+    padding: 18px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 22px 8px rgba(17, 24, 63, 0.08);
+    text-align: left;
+}
+
+    .project-kaart h2,
+    .project-kaart h3 {
+        margin-top: 15px;
+        margin-bottom: 10px;
+        color: #12131a;
+        font-size: 27px;
+    }
+
+    .project-kaart p {
+        margin-bottom: 10px;
+        color: #404652;
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+.project-foto {
+    height: 330px;
+    overflow: hidden;
+    background-color: #e9eef5;
+    border: 1px solid #d9e0ea;
+    border-radius: 8px;
+}
+
+    .project-foto img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+    }
+
+.project-video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.technieken {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+    .technieken span {
+        padding: 7px 14px;
+        color: #4f59c2;
+        background-color: rgba(79, 89, 194, 0.08);
+        border-radius: 20px;
+        font-size: 15px;
+        font-weight: bold;
+    }
+
+
+/* blog kaart */
+
+.blog-kaart {
+    max-width: 65vw;
+    min-height: 40vh;
+    margin: 25px auto 15px;
+    display: grid;
+    grid-template-columns: 1fr;
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: left;
+}
+
+.blog-tekst {
+    padding: 30px;
+}
+
+.blog-kaart h3 {
+    margin-top: 15px;
+    margin-bottom: 18px;
+    color: #4f59c2;
+    font-size: 27px;
+}
+
+.blog-kaart p {
+    margin: 40px 1px;
+    color: #404652;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.blog-foto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4f59c2;
+    background-color: #e9eef5;
+    border-left: 1px solid #d9e0ea;
+}
+
+    .blog-foto img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+    }
+
+.blog-button {
+    margin-top: 5px;
+}
+
+
+/* update */
+
+.home-onderdeel iframe {
+    width: 100%;
+    max-width: 504px;
+    border: 0;
+}
+
+.linkedin-post {
+    width: 40vw;
+    height: 70vw;
+    margin: 25px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4f59c2;
+    background-color: #ffffff;
+    border-radius: 10px;
+    text-decoration: none;
+    border: 0;
+}
+
+    .linkedin-post:hover {
+        background-color: #e9eef5;
+    }
+
+
+/* contact */
+
+.contact-section {
+    padding: 65px 8%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    color: #12131a;
+    background-color: rgba(204, 219, 237);
+}
+
+.contact-tekst {
+    max-width: 520px;
+}
+
+    .contact-tekst h2 {
+        margin-bottom: 15px;
+        color: #4f59c2;
+        text-align: left;
+        font-size: 30px;
+    }
+
+    .contact-tekst p {
+        margin-bottom: 0;
+        color: #3c4454;
+        font-size: 16px;
+    }
+
+.contact-links {
+    display: grid;
+    gap: 20px;
+}
+
+    .contact-links a {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        color: #12131a;
+        text-decoration: none;
+    }
+
+    .contact-links span {
+        width: 28px;
+        color: #4f59c2;
+        font-size: 20px;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    .contact-links strong,
+    .contact-links small {
+        display: block;
+    }
+
+    .contact-links small {
+        margin-top: 2px;
+        color: black;
+        font-size: 13px;
+    }
+
+
+/* algemene pagina */
+
+.heel-pagina {
+    min-height: 600px;
+    padding: 55px 45px;
+}
+
+
+/* h1 van elke pagina */
+
+.projecten-section h1,
+.blog-section h1 {
+    color: #4f59c2;
+    text-align: center;
+    line-height: 1.08;
+}
+
+.projecten-grid {
+    max-width: 1200px;
+    margin: 45px auto 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+.blog-section {
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.updates-section {
+    text-align: center;
+}
+
+
+/* footer */
+
+footer {
+    padding: 1vw;
+    color: #12131a;
+    background-color: rgba(203, 221, 242, 0.95);
+    text-align: center;
+    margin-top: 2vw;
+}
+
+    footer p {
+        margin: 0;
+    }
+
+
+/* contact pagina */
+
+.contact-pagina {
+    max-width: 1100px;
+    min-height: 70vh;
+    margin: 0 auto;
+    padding: 70px 40px;
+}
+
+.contact-intro {
+    max-width: 700px;
+    margin-bottom: 45px;
+}
+
+    .contact-intro h1 {
+        color: #4f59c2;
+        font-size: 40px;
+    }
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 70px;
+    align-items: start;
+}
+
+
+/* formulier contact pagina */
+
+.contact-form {
+    display: grid;
+    gap: 20px;
+}
+
+.form-groep {
+    display: grid;
+    gap: 7px;
+}
+
+    .form-groep label {
+        font-weight: bold;
+    }
+
+    .form-groep input,
+    .form-groep textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #9c9c9c;
+        border-radius: 7px;
+        font: inherit;
+        font-size: 16px;
+    }
+
+    .form-groep textarea {
+        min-height: 150px;
+        resize: vertical;
+    }
+
+.foutmelding {
+    color: #b00020;
+}
+
+.contact-grid .contact-links {
+    padding-top: 10px;
+}
+
+
+/* filter knoppen projecten */
+
+.project-filters {
+    margin: 30px 0 40px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+    .project-filters button {
+        padding: 12px 20px;
+        color: #4f59c2;
+        background-color: white;
+        border: 2px solid #4f59c2;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+        .project-filters button:hover {
+            color: white;
+            background-color: #4f59c2;
+        }
+
+        .project-filters button:focus-visible {
+            outline: 3px solid #4f59c2;
+            outline-offset: 3px;
+        }
+
+
+/* weer */
+
+.weer-section {
+    padding: 8% 7%;
+    text-align: center;
+}
+
+    .weer-section h2 {
+        margin-bottom: 20px;
+        color: #4f59c2;
+        font-size: 32px;
+    }
+
+#weer {
+    max-width: 500px;
+    margin: 2vw auto;
+    padding: 8vw;
+    border-radius: 10px;
+}
+
+#weer-emoji {
+    margin: 15px 0;
+    font-size: 65px;
+}
+
+#weer p {
+    margin: 10px 0;
+}
+
+#weer.weer-koud {
+    background-color: #cfe8ff;
+}
+
+#weer.weer-bewolkt {
+    background-color: #f0efef;
+}
+
+#weer.weer-zonnig {
+    background-color: #fff2a8;
+}
+
+
+/* telefoon */
+
+@media (max-width: 480px) {
+
+    nav {
+        padding: 10px 0;
+        display: block;
+    }
+
+    .logo {
+        margin: 0 auto 8px;
+        justify-content: center;
+    }
+
+    .nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 2px;
+    }
+
+        .nav a {
+            padding: 8px 9px;
+            font-size: 13px;
+        }
+
+    .over-mij {
+        min-height: auto;
+        padding: 55px 25px;
+        display: block;
+    }
+
+    .over-mij-tekst h1 {
+        font-size: 42px;
+    }
+
+    .over-mij-tekst p {
+        font-size: 17px;
+    }
+
+    .profiel-foto {
+        width: 100%;
+        max-width: none;
+        height: 380px;
+        margin: 45px auto 0;
+    }
+
+    .home-onderdeel,
+    .heel-pagina {
+        padding: 40px 25px;
+    }
+
+    .contact-section {
+        padding: 45px 25px;
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .projecten-home {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .home-onderdeel h2 {
+        margin-bottom: 30px;
+        font-size: 36px;
+    }
+
+    .project-foto {
+        height: 220px;
+    }
+
+    .project-kaart h2,
+    .project-kaart h3 {
+        font-size: 25px;
+    }
+
+    .blog-kaart {
+        max-width: 100%;
+        grid-template-columns: 1fr;
+    }
+
+    .blog-foto {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-left: 0;
+    }
+
+        .blog-foto img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+    .contact-links a {
+        font-size: 14px;
+    }
+
+    .contact-pagina {
+        padding: 45px 25px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .weer-section {
+        padding: 40px 20px;
+    }
+
+        .weer-section h2 {
+            font-size: 24px;
+        }
+
+    #weer {
+        width: 100%;
+        padding: 20px;
+    }
+
+    #weer-emoji {
+        font-size: 50px;
+    }
+
+    #weer p {
+        font-size: 15px;
+    }
+}
+
+
+/* tablet */
+
+@media (min-width: 768px) {
+
+    .over-mij {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+
+    .over-mij-tekst h1 {
+        font-size: 48px;
+    }
+
+    .over-mij-tekst p {
+        font-size: 18px;
+    }
+
+    .profiel-foto {
+        height: 420px;
+    }
+
+    .projecten-home {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .projecten-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 15vw;
+    }
+
+    .weer-section {
+        padding: 8% 5%;
+    }
+
+        .weer-section h2 {
+            font-size: 28px;
+        }
+
+    #weer {
+        max-width: 450px;
+        padding: 25px;
+    }
+
+    #weer-emoji {
+        font-size: 55px;
+    }
+}
+
+
+/* desktop */
+
+@media (min-width: 1024px) {
+
+    .over-mij {
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 80px;
+    }
+
+    .over-mij-tekst h1 {
+        font-size: 60px;
+    }
+
+    .over-mij-tekst p {
+        font-size: 17px;
+    }
+
+    .profiel-foto {
+        height: 530px;
+    }
+
+    .projecten-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .blog-kaart {
+        grid-template-columns: 2fr 1fr;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/*login register en beheer*/
+
+/* LOGIN / REGISTREREN */
+
+.auth-section {
+    width: 100%;
+    max-width: 520px;
+    margin: 40px auto;
+    padding: 40px;
+    background-color: #ffffff;
+    border: 1px solid #d9e0ea;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+    .auth-section h1 {
+        margin-bottom: 30px;
+        color: #4f59c2;
+        text-align: center;
+        font-size: 36px;
+    }
+
+    .auth-section form {
+        display: grid;
+        gap: 22px;
+    }
+
+    .auth-section .form-groep {
+        display: grid;
+        gap: 8px;
+    }
+
+    .auth-section label {
+        color: #12131a;
+        font-weight: bold;
+    }
+
+    .auth-section input {
+        width: 100%;
+        padding: 13px 15px;
+        border: 1px solid #aeb8c7;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 16px;
+    }
+
+        .auth-section input:focus {
+            outline: 3px solid rgba(79, 89, 194, 0.2);
+            border-color: #4f59c2;
+        }
+
+    .auth-section .button {
+        width: 100%;
+        margin-top: 5px;
+        padding: 13px;
+        border: none;
+        cursor: pointer;
+    }
+
+    .auth-section > button {
+        width: 100%;
+        margin-top: 20px;
+        padding: 10px;
+        color: #4f59c2;
+        background-color: transparent;
+        border: none;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+        .auth-section > button:hover {
+            text-decoration: underline;
+        }
+
+    .auth-section [role="alert"] {
+        padding: 12px 15px;
+        color: #9e1b32;
+        background-color: #ffe9ed;
+        border: 1px solid #efb6c0;
+        border-radius: 8px;
+    }
+
+    .auth-section [role="status"] {
+        padding: 12px 15px;
+        color: #24633d;
+        background-color: #e7f7ed;
+        border: 1px solid #acd9bb;
+        border-radius: 8px;
+    }
+
+
+/* BEHEER DASHBOARD */
+
+.beheer-section {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+    .beheer-section > h1 {
+        margin-bottom: 10px;
+        color: #4f59c2;
+        font-size: 40px;
+    }
+
+    .beheer-section > p {
+        margin-bottom: 40px;
+        color: #606776;
+    }
+
+    .beheer-section > section {
+        margin-bottom: 45px;
+        padding: 30px;
+        background-color: #ffffff;
+        border: 1px solid #d9e0ea;
+        border-radius: 14px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+    }
+
+.beheer-titel {
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+    .beheer-titel h2 {
+        margin: 0;
+        color: #4f59c2;
+        font-size: 28px;
+    }
+
+    .beheer-titel .button {
+        border: none;
+        cursor: pointer;
+    }
+
+.beheer-item {
+    margin-bottom: 15px;
+    padding: 20px;
+    background-color: #f7f9fc;
+    border: 1px solid #e0e5ed;
+    border-radius: 10px;
+}
+
+    .beheer-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .beheer-item h3 {
+        margin-top: 0;
+        margin-bottom: 6px;
+        color: #30389f;
+        font-size: 20px;
+    }
+
+    .beheer-item p {
+        margin: 0 0 15px;
+        color: #5a6270;
+    }
+
+    .beheer-item button {
+        margin-right: 10px;
+        padding: 9px 15px;
+        color: #4f59c2;
+        background-color: #ffffff;
+        border: 1px solid #4f59c2;
+        border-radius: 7px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+        .beheer-item button:hover {
+            color: #ffffff;
+            background-color: #4f59c2;
+        }
+
+        .beheer-item button:last-of-type {
+            color: #a61f35;
+            border-color: #a61f35;
+        }
+
+            .beheer-item button:last-of-type:hover {
+                color: #ffffff;
+                background-color: #a61f35;
+            }
+/* afbeelding in beheer lijst */
+
+.beheer-project-foto {
+    width: 180px;
+    height: 110px;
+    margin-bottom: 15px;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+    .beheer-project-foto img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+    }
+
+
+/* afbeelding tijdens bewerken */
+
+.beheer-preview {
+    width: 180px;
+    height: 110px;
+    margin-top: 10px;
+    display: block;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+
+/* project zonder afbeelding */
+
+.geen-afbeelding {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #596174;
+    background-color: #e9eef5;
+}
+
+
+/* geen resultaten */
+
+.geen-projecten {
+    margin-top: 40px;
+    text-align: center;
+}
+
+/* LOGIN EN BEHEER OP TELEFOON */
+
+@media (max-width: 600px) {
+
+    .auth-section {
+        margin: 10px auto;
+        padding: 25px 20px;
+    }
+
+        .auth-section h1 {
+            font-size: 30px;
+        }
+
+    .beheer-section > section {
+        padding: 20px;
+    }
+
+    .beheer-titel {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+        .beheer-titel .button {
+            width: 100%;
+        }
+
+    .beheer-item button {
+        width: 100%;
+        margin: 5px 0;
+    }
+}
+
+
+/*error toevoegen van project*/
+
+
+/* meldingen beheer */
+
+.beheer-melding {
+    margin: 20px 0;
+    padding: 16px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+    .beheer-melding.succes {
+        color: #155724;
+        background-color: #d4edda;
+        border: 1px solid #9fd3aa;
+    }
+
+    .beheer-melding.fout {
+        color: #721c24;
+        background-color: #f8d7da;
+        border: 1px solid #e6a7ad;
+    }
+
+
+
+    /*/detail pagina projecten */
+
+
+/* project detail */
+
+.project-detail {
+    width: 100%;
+    max-width: 1050px;
+    margin: 20px auto;
+    padding: 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    background-color: #ffffff;
+    border: 1px solid #d9e0ea;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(17, 24, 63, 0.08);
+}
+
+
+/* afbeelding project detail */
+
+.project-detail-foto {
+    width: 100%;
+    height: 420px;
+    overflow: hidden;
+    background-color: #e9eef5;
+    border: 1px solid #d9e0ea;
+    border-radius: 10px;
+}
+
+    .project-detail-foto img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+    }
+
+
+/* tekst project detail */
+
+.project-detail-inhoud {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+    .project-detail-inhoud h1 {
+        margin: 20px 0 10px;
+        color: #12131a;
+        font-size: 40px;
+    }
+
+.project-detail-datum {
+    margin-bottom: 25px;
+    color: #596174;
+}
+
+.project-detail-beschrijving {
+    margin-top: 10px;
+}
+
+    .project-detail-beschrijving h2 {
+        margin-bottom: 10px;
+        color: #4f59c2;
+        font-size: 24px;
+    }
+
+    .project-detail-beschrijving p {
+        color: #404652;
+        font-size: 17px;
+        line-height: 1.7;
+    }
+
+
+/* knoppen project detail */
+
+.project-detail-knoppen {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+
+/* loading fout en onbekend id */
+
+.project-detail-status {
+    width: 100%;
+    max-width: 700px;
+    margin: 80px auto;
+    padding: 40px;
+    background-color: #ffffff;
+    border: 1px solid #d9e0ea;
+    border-radius: 12px;
+    text-align: center;
+}
+
+    .project-detail-status h1 {
+        margin-bottom: 20px;
+        color: #4f59c2;
+    }
+
+    .project-detail-status p {
+        margin-bottom: 25px;
+    }
+
+
+/* mobiel project detail */
+
+@media (max-width: 768px) {
+
+    .project-detail {
+        padding: 20px;
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .project-detail-foto {
+        height: 280px;
+    }
+
+    .project-detail-inhoud h1 {
+        font-size: 32px;
+    }
+
+    .project-detail-knoppen {
+        flex-direction: column;
+    }
+
+        .project-detail-knoppen .button {
+            width: 100%;
+            text-align: center;
+        }
+}
+
+
+
+/*blog extra styling*/
+
+
+/* blog lijst */
+
+.blog-lijst {
+    margin-top: 40px;
+}
+
+.blog-kaart {
+    width: 100%;
+    max-width: 900px;
+    min-height: 260px;
+}
+
+    .blog-kaart h2 {
+        margin-bottom: 15px;
+        color: #4f59c2;
+        font-size: 28px;
+    }
+
+    .blog-kaart .blog-tekst p {
+        margin: 20px 0;
+    }
+
+
+/* datum rechts in blog kaart */
+
+.blog-datum {
+    padding: 30px;
+    display: grid;
+    gap: 8px;
+    text-align: center;
+}
+
+    .blog-datum strong {
+        color: #4f59c2;
+    }
+
+    .blog-datum span {
+        color: #404652;
+    }
+
+
+/* lege blog lijst */
+
+.geen-blogposts {
+    margin-top: 40px;
+    text-align: center;
+}
+
+
+/* blog detail */
+
+.blog-detail {
+    width: 100%;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 45px;
+    background-color: #ffffff;
+    border: 1px solid #d9e0ea;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(17, 24, 63, 0.08);
+}
+
+.blog-detail-inhoud h1 {
+    margin-bottom: 20px;
+    color: #4f59c2;
+    font-size: 42px;
+}
+
+.blog-detail-datum {
+    margin-bottom: 10px;
+    color: #596174;
+    font-weight: bold;
+}
+
+.blog-detail-content {
+    margin: 30px 0;
+}
+
+    .blog-detail-content p {
+        color: #404652;
+        font-size: 18px;
+        line-height: 1.8;
+        white-space: pre-line;
+    }
+
+
+/* loading fout en onbekend id */
+
+.blog-detail-status {
+    width: 100%;
+    max-width: 700px;
+    margin: 80px auto;
+    padding: 40px;
+    background-color: #ffffff;
+    border: 1px solid #d9e0ea;
+    border-radius: 12px;
+    text-align: center;
+}
+
+    .blog-detail-status h1 {
+        margin-bottom: 20px;
+        color: #4f59c2;
+    }
+
+    .blog-detail-status p {
+        margin-bottom: 25px;
+    }
+
+
+/* formulier select en textarea */
+
+.beheer-formulier select,
+.beheer-formulier input,
+.beheer-formulier textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+/* mobiel */
+
+@media (max-width: 768px) {
+
+    .blog-detail {
+        padding: 25px;
+    }
+
+    .blog-detail-inhoud h1 {
+        font-size: 32px;
+    }
+
+    .blog-kaart {
+        max-width: 100%;
+    }
+}
+
+
+
+   /*/contact*/
+   
+
+   /* contact textarea */
+
+.contact-form textarea {
+    width: 100%;
+    min-height: 170px;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid #9c9c9c;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 16px;
+    resize: vertical;
+}
+
+
+/* fout bij invoerveld */
+
+.contact-form input[aria-invalid="true"],
+.contact-form textarea[aria-invalid="true"] {
+    border-color: #b00020;
+}
+
+
+/* succesmelding */
+
+.contact-succes {
+    padding: 14px;
+    color: #155724;
+    background-color: #d4edda;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+
+/* foutmelding versturen */
+
+.contact-error {
+    padding: 14px;
+    color: #721c24;
+    background-color: #f8d7da;
+    border-radius: 7px;
+    font-weight: bold;
+}
