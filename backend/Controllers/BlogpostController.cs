@@ -19,11 +19,10 @@ namespace MariamPortfolio.backend.Controllers
         // ASP.NET geeft automatisch de BlogpostService mee
         // omdat die in Program.cs met dependency injection geregistreerd is
         // constructor
-        public BlogpostsController(BlogpostService blogpostService)  
+        public BlogpostsController(BlogpostService blogpostService)
         {
             _blogpostService = blogpostService;
         }
-
 
 
 
@@ -50,7 +49,6 @@ namespace MariamPortfolio.backend.Controllers
 
 
 
-
         // GET /api/blogposts/1
         // haalt een blogpost op via id
         [HttpGet("{id:int}")]
@@ -69,6 +67,7 @@ namespace MariamPortfolio.backend.Controllers
             // als blogpost bestaat geef 200 OK met blogpost terug
             return Ok(blogpost);
         }
+
 
 
 
@@ -119,6 +118,7 @@ namespace MariamPortfolio.backend.Controllers
             // gewijzigde blogpost teruggeven met 200 OK
             return Ok(blogpost);
         }
+
 
 
 

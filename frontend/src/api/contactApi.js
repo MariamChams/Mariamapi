@@ -1,4 +1,5 @@
-﻿// contactformulier versturen
+﻿import { csrfFetch as fetch } from "./csrfApi.js";
+// contactformulier versturen
 export async function sendContact(
     naam,
     email,

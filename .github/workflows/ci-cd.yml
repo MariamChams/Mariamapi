@@ -12,7 +12,19 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: mariamportfolio-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  RESOURCE_GROUP: mariamportfolio-rg
+  ACR_NAME: mariamportfolioacr
+  API_APP: mariamportfolio-api
+  WEB_APP: mariamportfolio-web
+
 jobs:
+
+  # CI: controleren of de applicatie werkt
   verify:
     runs-on: ubuntu-latest
 
@@ -33,8 +45,102 @@ jobs:
         with:
           node-version: '22'
 
-      - name: React build
+      - name: Frontend bouwen
         working-directory: frontend
         run: |
           npm ci
           npm run build
+
+
+  # Docker images bouwen en publiceren
+  publish:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Code ophalen
+        uses: actions/checkout@v7
+
+      # Veilig aanmelden bij Azure via OIDC
+      - name: Inloggen bij Azure
+        uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      # Verbinding maken met Container Registry
+      - name: Inloggen bij Container Registry
+        run: az acr login --name "$ACR_NAME"
+
+      # Registry adres ophalen
+      - name: Registry adres instellen
+        run: |
+          REGISTRY=$(az acr show --name "$ACR_NAME" --query loginServer -o tsv)
+          echo "ACR_LOGIN_SERVER=$REGISTRY" >> "$GITHUB_ENV"
+
+      # Backend Docker image bouwen
+      - name: Backend image bouwen
+        run: |
+          docker build \
+            -f Dockerfile \
+            -t "$ACR_LOGIN_SERVER/backend:$GITHUB_SHA" .
+
+      # Frontend Docker image bouwen
+      - name: Frontend image bouwen
+        run: |
+          docker build \
+            -f frontend/Dockerfile \
+            -t "$ACR_LOGIN_SERVER/frontend:$GITHUB_SHA" .
+
+      # Beide images publiceren naar Azure
+      - name: Images publiceren
+        run: |
+          docker push "$ACR_LOGIN_SERVER/backend:$GITHUB_SHA"
+          docker push "$ACR_LOGIN_SERVER/frontend:$GITHUB_SHA"
+
+
+  # CD: nieuwe versie op Azure starten
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Inloggen bij Azure
+        uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Registry adres instellen
+        run: |
+          REGISTRY=$(az acr show --name "$ACR_NAME" --query loginServer -o tsv)
+          echo "ACR_LOGIN_SERVER=$REGISTRY" >> "$GITHUB_ENV"
+
+      # Bestaande backend bijwerken
+      - name: Backend deployen
+        run: |
+          az containerapp update \
+            --name "$API_APP" \
+            --resource-group "$RESOURCE_GROUP" \
+            --image "$ACR_LOGIN_SERVER/backend:$GITHUB_SHA" \
+            --output table
+
+      # Bestaande frontend bijwerken
+      - name: Frontend deployen
+        run: |
+          az containerapp update \
+            --name "$WEB_APP" \
+            --resource-group "$RESOURCE_GROUP" \
+            --image "$ACR_LOGIN_SERVER/frontend:$GITHUB_SHA" \
+            --output table

@@ -1,4 +1,5 @@
-﻿// foutmelding uit backend lezen
+﻿import { csrfFetch as fetch } from "./csrfApi.js";
+// foutmelding uit backend lezen
 async function leesFoutmelding(
     response,
     standaardMelding

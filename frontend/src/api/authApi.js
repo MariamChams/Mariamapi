@@ -1,4 +1,5 @@
-﻿// registreren gebruiker
+﻿import { csrfFetch as fetch } from "./csrfApi.js";
+// registreren gebruiker
 export async function register(email, password) {
 
     // stuur registratiegegevens naar de backend
