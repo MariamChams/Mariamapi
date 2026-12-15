@@ -152,6 +152,13 @@ function Header({ user, onUserChange }) {
 
                     )}
 
+                    {/* toon Gast als gebruiker de rol Gast heeft */}
+
+                    {user?.roles?.includes("Gast") && !magBeheren && (
+                        <span>Gast</span>
+                    )}
+
+
 
                     {/* toon uitloggen als iemand is ingelogd */}
 
